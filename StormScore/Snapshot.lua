@@ -13,7 +13,7 @@ local function Build()
 	local fights = { ENH = {}, RESTO = {} }
 	fights[spec] = { [b] = own[b], [b - 1] = own[b - 1] }
 	local name, realm = UnitFullName("player")
-	return { time = time(), name = name, realm = realm or GetRealmName(), level = level, spec = spec, equipped = equipped, fights = fights, hit = SS.Bis.LiveHit() }
+	return { time = time(), name = name, realm = realm or GetRealmName(), level = level, spec = spec, equipped = equipped, fights = fights, hit = SS.Bis.LiveHit() or SS.Bis.Gear().hit }
 end
 
 function Snapshot:Save()

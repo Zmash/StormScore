@@ -59,9 +59,11 @@ local function worth(link, isWeapon)
 	return (isWeapon and v - SS.Raid.Value(SS.BIS.weaponBase) or v) * unsimmed(), SS.Raid.Hit(stats), false
 end
 
--- Hit the character sheet counts (items and talents), in %
+-- Hit the character sheet counts (items and talents), in %; nil while the game keeps it secret (in combat, in some instances)
 function Bis.LiveHit()
-	return (GetHitModifier and GetHitModifier() or 0) + (GetCombatRatingBonus and CR_HIT_MELEE and GetCombatRatingBonus(CR_HIT_MELEE) or 0)
+	local a, b = GetHitModifier and GetHitModifier() or 0, GetCombatRatingBonus and CR_HIT_MELEE and GetCombatRatingBonus(CR_HIT_MELEE) or 0
+	if issecretvalue and (issecretvalue(a) or issecretvalue(b)) then return end
+	return a + b
 end
 
 -- The worn gear as { hit = total % with talents, talent = % from talents, [slot] = { link, dps, hit, simmed } };
@@ -77,8 +79,10 @@ function Bis.Gear()
 		gear.hit = gear.hit + hit
 	end
 	-- the rest of the sheet's hit comes from talents (ranks are whole %); an old snapshot without it: none
-	local total = snap and snap.hit or (not snap and Bis.LiveHit()) or gear.hit
-	gear.talent = math.max(0, math.floor(total - gear.hit + 0.5))
+	local live = not snap and Bis.LiveHit()
+	if not snap and not live then gear.talent = SS.db.hitTalent or 0 -- secret right now: as last seen
+	else gear.talent = math.max(0, math.floor((snap and snap.hit or live or gear.hit) - gear.hit + 0.5)) end
+	if live then SS.db.hitTalent = gear.talent end
 	gear.hit = gear.hit + gear.talent
 	return gear
 end

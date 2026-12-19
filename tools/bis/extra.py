@@ -73,4 +73,9 @@ else:
         if 'cat = "raid"' in f and max(r['items'][str(i)]-r['worn'][s],d['items'][str(i)]-d['worn'][s])<-5: continue # no use for anyone with this gear
         k=s.rstrip("2"); L.append(f'\t{{ "{k}", {{ id = {i}, dps = {r["items"][str(i)]}, aoe = {d["items"][str(i)]}, {f} }} }},')
     L+=['}','for _, a in ipairs(add) do','\tfor _, slot in ipairs(SS.BIS.slots) do if slot.key == a[1] then slot[#slot + 1] = a[2] end end','end']
+    # on-use effects (onuse.py): the dungeon sim fires them every pull, but they are on cooldown for most. shortcut: a pull every 75 s; measure it from logs if it matters
+    import onuse
+    fix=[(i,round(aoe-v*(1-min(1,75/onuse.cd(i))),1)) for sl,i,_,aoe in onuse.U for v in [json.load(open('onuse_dungeon.json'))[str(i)]] if v>2]
+    L+=['-- on-use effects count in dungeons only as often as they are ready (a pull every 75 s)','local ready = { '+', '.join(f'[{i}] = {v}' for i,v in fix)+' }',
+        'for _, slot in ipairs(SS.BIS.slots) do','\tfor _, item in ipairs(slot) do item.aoe = ready[item.id] or item.aoe end','end']
     open(P+'BisExtra.lua','w',encoding='utf8',newline='\n').write('\n'.join(L)+'\n'); print('\n'.join(L))

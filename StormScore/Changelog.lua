@@ -2,6 +2,10 @@ local SS = StormScore
 -- What changed, newest first, shown on the Changelog page of the settings (same format as Oathbreaker).
 -- key: a setting that switches the new thing, so it gets its switch right in the list. About 110 characters fit.
 SS.CHANGELOG = {
+	{ version = "0.14.2",
+		{ title = "Tooltip auch im Kampf", text = "Das Spiel sperrt dort deinen Trefferwert, dann fehlten die Zeilen. Jetzt gilt der zuletzt gesehene." },
+		{ title = "Benutzen-Effekte im Dungeon", text = "Sie zählen nur noch so oft, wie sie bereit sind. Die Sim hatte sie bei jedem Pull gezündet." },
+	},
 	{ version = "0.14.1",
 		{ key = "tipRESTO", title = "Heil-Wert im Tooltip aus", text = "Er stand unter „Leveln“, auch wenn Leveln aus war. Hier kannst du ihn wieder einschalten." },
 	},

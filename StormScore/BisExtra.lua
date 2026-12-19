@@ -120,3 +120,8 @@ local add = {
 for _, a in ipairs(add) do
 	for _, slot in ipairs(SS.BIS.slots) do if slot.key == a[1] then slot[#slot + 1] = a[2] end end
 end
+-- on-use effects count in dungeons only as often as they are ready (a pull every 75 s)
+local ready = { [13382] = 11.6, [13965] = 13.1, [272438] = 11.3, [219345] = 5.2, [11819] = 8.3, [280071] = 3.6 }
+for _, slot in ipairs(SS.BIS.slots) do
+	for _, item in ipairs(slot) do item.aoe = ready[item.id] or item.aoe end
+end

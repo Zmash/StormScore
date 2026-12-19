@@ -194,7 +194,7 @@ lua.execute("StormScore.Settings().tipENH, StormScore.Settings().tipRESTO = fals
 tip = G.Tip("item:13404:0", False)
 assert "+38.5 DPS|r  |cffffd100BiS|r" in tip and "Dungeon:|r |cff1eff00+27.4 DPS|r" in tip and "Leveln" not in tip, tip
 tip = G.Tip("item:13965:0", False)  # trinket: list values against each slot, the place once
-assert tip.count("vs leerer Slot") == 2 and tip.count("+25.6 DPS") == 2 and tip.count("BiS") == 1, tip
+assert tip.count("vs leerer Slot") == 2 and tip.count("+13.1 DPS") == 2 and tip.count("Platz 5") == 1, tip
 assert "Dungeon:" in G.Tip("item:2", False) and "Platz" not in G.Tip("item:2", False)  # not on the list
 assert "Enhancement, Dungeon" in G.Tip("item:13404:0", True)
 # raid drops count for list and place until their switch is off
@@ -207,6 +207,14 @@ assert off.rank is None and off.gain > 0, "the gain stays, the place goes"
 assert not any(r.item.cat == "raid" for r in G.BisSlot("chest")[0].values())
 assert G.StormScore.Bis.Info("item:22409:0").raid.rank < place
 lua.execute("StormScoreAccount.bisHide = nil")
+# hit of the sheet secret (in combat): the last seen talent hit, no error
+lua.execute("GetHitModifier = function() return 6 end")
+seen = G.StormScore.Bis.Gear()
+lua.execute("GetHitModifier = function() return {} end issecretvalue = function(v) return type(v) == 'table' end StormScore.Score:ClearCache()")
+now = G.StormScore.Bis.Gear()
+assert (now.hit, now.talent) == (seen.hit, seen.talent) and seen.talent > 0, (now.hit, seen.hit)
+assert "Dungeon:" in G.Tip("item:13965:0", False)
+lua.execute("GetHitModifier, issecretvalue = nil, nil StormScore.Score:ClearCache()")
 # dungeon mode: own values and a hit cap of 5 %, remembered; the tooltip stays on raid
 raid_gain = G.BisSlot("head")[0][1].gain
 mask_raid = G.StormScore.Bis.ItemGain("item:13404:0")
