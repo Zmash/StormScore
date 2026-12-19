@@ -53,7 +53,7 @@ local function AddCompact(tip, res, raid)
 		return
 	end
 	-- labelled: the same Enhancement icon stands on the raid line below
-	if s.tipENH or s.tipRESTO then tip:AddLine(GREY .. "Leveln:|r " .. specs(res)) end
+	if s.tipENH or s.tipRESTO then tip:AddLine(GREY .. (s.tipENH and "Leveln" or "Restoration") .. ":|r " .. specs(res)) end
 	if raid and s.tipRAID then tip:AddLine(("%s %sRaid 60:|r %s"):format(icon("ENH"), GREY, raidText(raid))) end
 	if raid and s.tipDUNGEON then tip:AddLine(("%s %sDungeon:|r %s"):format(icon("ENH"), GREY, dungeonText(raid))) end
 end

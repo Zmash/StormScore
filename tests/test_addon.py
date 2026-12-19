@@ -72,7 +72,12 @@ for f in FILES:
     fn = lua.eval("function(src, name) local f, e = loadstring(src, name) if not f then error(e) end f('StormScore', {}) end")
     fn((A / f).read_text(encoding="utf-8"), "@" + f)
 G = lua.globals()
+# an older profile with the healing value on: off once, then the user's choice stays
+lua.execute("StormScoreAccount = StormScoreAccount or {} StormScoreAccount.settings = StormScoreAccount.settings or {} StormScoreAccount.settings.tipRESTO = true Fire('ADDON_LOADED', 'StormScore')")
+assert lua.eval("StormScore.Settings().tipRESTO") is False
+lua.execute("StormScore.Settings().tipRESTO = true")
 lua.execute("Fire('ADDON_LOADED', 'StormScore') Fire('PLAYER_LOGIN')")
+assert lua.eval("StormScore.Settings().tipRESTO") is True
 passed, total, fail = (lua.eval("StormScore:RunTests()") + (None,))[:3]
 assert fail is None and passed == total, (passed, total, fail)
 
@@ -109,6 +114,7 @@ def tip_with(link, shift=False, **off):
         for k, v in old.items(): S[k] = v
 assert "Raid 60" not in tip_with("item:2", tipRAID=False) and "Stormstrike" in tip_with("item:2", tipRAID=False)
 assert "MagicImmunity" not in tip_with("item:2", tipRESTO=False)
+assert "Leveln" not in tip_with("item:2", tipENH=False) and "Restoration:" in tip_with("item:2", tipENH=False)
 assert tip_with("item:2", tooltip=False) == "" and tip_with("item:2", tipENH=False, tipRAID=False, tipDUNGEON=False, tipRESTO=False) == ""
 assert "Shift: Details" in G.Tip("item:2", False) and "Shift: Details" not in tip_with("item:2", tipHint=False)
 assert tip_with("item:2", tipAlways=True) == G.Tip("item:2", True)

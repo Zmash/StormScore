@@ -48,7 +48,7 @@ end
 -- Account-wide settings (AH upgrades) -------------------------------------------
 SS.DEFAULT_SETTINGS = {
 	autoOpen = true, raid = true, minPct = 0.02, goldAt1 = 10000, cap = 150000, perSlot = 2, levelAhead = true, levelBelow = 10, -- prices in copper
-	tooltip = true, tipENH = true, tipRAID = true, tipDUNGEON = true, tipRESTO = true, tipAlways = false, tipStats = true, tipBasis = true, tipCompare = true, tipHint = true,
+	tooltip = true, tipENH = true, tipRAID = true, tipDUNGEON = true, tipRESTO = false, tipAlways = false, tipStats = true, tipBasis = true, tipCompare = true, tipHint = true,
 	arrowENH = true, arrowRESTO = true, bags = true, loot = true, quest = true, minimap = true,
 }
 function SS.Settings() return StormScoreAccount.settings end
@@ -68,6 +68,11 @@ f:SetScript("OnEvent", function(_, event, arg1)
 		StormScoreAccount = StormScoreAccount or {}
 		StormScoreAccount.snapshots = StormScoreAccount.snapshots or {}
 		StormScoreAccount.settings = StormScoreAccount.settings or {}
+		-- 0.14.1: the healing value is off unless switched on again, it looked like the levelling line
+		if not StormScoreAccount.restoLineOff then
+			StormScoreAccount.restoLineOff = true
+			StormScoreAccount.settings.tipRESTO = nil
+		end
 		for k, v in pairs(SS.DEFAULT_SETTINGS) do
 			if StormScoreAccount.settings[k] == nil then StormScoreAccount.settings[k] = v end
 		end

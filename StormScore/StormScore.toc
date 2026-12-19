@@ -2,7 +2,7 @@
 ## Title: StormScore
 ## Notes: Enhancement/Restoration item scoring: Pawn values + special effects weighted by live damage/heal shares, plus cheap AH upgrades.
 ## Author: Zmash
-## Version: 0.14.0
+## Version: 0.14.1
 ## Dependencies: Pawn
 ## OptionalDeps: Baganator, Auctionator, EllesmereUI, Consumates_Sim
 ## SavedVariablesPerCharacter: StormScoreDB
