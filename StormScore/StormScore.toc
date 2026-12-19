@@ -1,0 +1,44 @@
+## Interface: 16001
+## Title: StormScore
+## Notes: Enhancement/Restoration item scoring: Pawn values + special effects weighted by live damage/heal shares, plus cheap AH upgrades.
+## Author: Zmash
+## Version: 0.14.0
+## Dependencies: Pawn
+## OptionalDeps: Baganator, Auctionator, EllesmereUI, Consumates_Sim
+## SavedVariablesPerCharacter: StormScoreDB
+## SavedVariables: StormScoreAccount
+## IconTexture: Interface\Icons\Ability_Shaman_Stormstrike
+## X-License: GPL-3.0
+## Category: Equipment
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+Class.lua
+Core.lua
+Shares.lua
+Raid.lua
+Effects.lua
+Stats.lua
+Score.lua
+Snapshot.lua
+Tooltip.lua
+Chevrons.lua
+Bags.lua
+Loot.lua
+Quest.lua
+Style.lua
+Report.lua
+Preview.lua
+BisData.lua
+BisExtra.lua
+BisEnchants.lua
+BisCraft.lua
+Bis.lua
+Settings.lua
+Minimap.lua
+Changelog.lua
+Market.lua
+Window.lua
+Tests.lua

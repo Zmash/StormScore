@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.zip
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+build/
+
+# not ours to share: item database of WoWSims, tooltips of Wowhead; private notes
+tools/bis/db.json
+tools/bis/wh.json
+review/
